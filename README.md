@@ -104,14 +104,14 @@ To use a specific label, give the provider's input below. With `os`, `arch` or `
 
 ### When the relay fails
 
-By default a failed relay job fails the run. Set `soft-fail: true` to keep the run green when the relay fails but the job after it can still run elsewhere:
+By default a failed relay job fails the run. Set `continue-on-error: true` to keep the run green when the relay fails but the job after it can still run elsewhere:
 
 ```yaml
   relay:
     uses: relayrunner/actions/.github/workflows/relay.yml@v1
     with:
       machine: self-hosted
-      soft-fail: true
+      continue-on-error: true
 
   test:
     needs: relay
